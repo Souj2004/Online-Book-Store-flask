@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Online Book Store</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Online Book Store</h1>
+</header>
+
+<div class="register-container">
+
+    <h2>User Login</h2>
+
+    {% if message %}
+        <p style="color: red;">{{ message }}</p>
+    {% endif %}
+
+    <form method="POST" action="/login">
+
+        <label>Email</label>
+        <input type="email" name="email"
+        placeholder="Enter your email" required>
+
+        <label>Password</label>
+        <input type="password" name="password"
+        placeholder="Enter your password" required>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <p>Don't have an account?
+        <a href="/register">Register</a>
+    </p>
+
+</div>
+
+</body>
+</html>

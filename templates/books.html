@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Books - Online Book Store</title>
+
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}?v=2">
+    <style>
+        .search-container {
+            text-align: center;
+            padding: 25px;
+        }
+
+        .search-container input,
+        .search-container select {
+            padding: 10px;
+            margin: 8px;
+            width: 200px;
+        }
+
+        .search-container button {
+            padding: 10px 20px;
+            background-color: #243447;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .book-image {
+            width: 150px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .view-button {
+            display: inline-block;
+            background-color: #243447;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .view-button:hover {
+            background-color: #405d7a;
+        }
+
+        .no-books {
+            text-align: center;
+            padding: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Online Book Store</h1>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/books">Books</a>
+        <a href="/cart">Cart</a>
+        <a href="/order-history">My Orders</a>
+        <a href="/profile">Profile</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<div class="welcome">
+    <h2>Explore Our Books</h2>
+    <p>Find your favourite books at affordable prices.</p>
+</div>
+
+<!-- Search and Filter -->
+
+<div class="search-container">
+
+    <form method="GET" action="{{ url_for('books') }}">
+
+        <input type="text"
+               name="search"
+               placeholder="Search by title or author"
+               value="{{ search }}">
+
+        <select name="category">
+
+            <option value="">All Categories</option>
+
+            {% for category in categories %}
+
+            <option value="{{ category }}"
+                {% if selected_category == category %}selected{% endif %}>
+                {{ category }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button type="submit">Search</button>
+
+    </form>
+
+</div>
+
+<h2 class="section-title">Available Books</h2>
+
+<!-- Book Display -->
+
+<div class="book-container">
+
+    {% if books %}
+
+        {% for book in books %}
+
+        <div class="book-card">
+
+            {% if book['image'] %}
+
+            <img
+                src="{{ url_for('static', filename='images/' + book['image']) }}"
+                alt="{{ book['title'] }}"
+                class="book-image">
+
+            {% endif %}
+
+            <h3>{{ book['title'] }}</h3>
+
+            <p>Author: {{ book['author'] }}</p>
+
+            <p>Category: {{ book['category'] }}</p>
+
+            <p><strong>Price: ₹{{ book['price'] }}</strong></p>
+
+            <p>
+                {% if book['stock'] > 0 %}
+                    Available: {{ book['stock'] }}
+                {% else %}
+                    Out of Stock
+                {% endif %}
+            </p>
+
+            <a href="{{ url_for('book_details', book_id=book['book_id']) }}"
+               class="view-button">
+                View Details
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="no-books">
+            <h3>No books found!</h3>
+            <p>Try another search or category.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

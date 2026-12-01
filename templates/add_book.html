@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add New Book</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Add New Book</h1>
+    <nav>
+        <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+        <a href="/">Home</a>
+    </nav>
+</header>
+
+<div class="cart-container">
+    <h2>Enter Book Details</h2>
+
+    {% if message %}
+        <p style="color: green;">{{ message }}</p>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('add_book') }}">
+
+        <label>Book Title</label>
+        <input type="text" name="title" required>
+
+        <label>Author</label>
+        <input type="text" name="author" required>
+
+        <label>Category</label>
+        <input type="text" name="category" required>
+
+        <label>Price</label>
+        <input type="number" name="price" step="0.01" min="0.01" required>
+
+        <label>Stock</label>
+        <input type="number" name="stock" min="0" required>
+
+        <label>Image Filename</label>
+        <input type="text" name="image" placeholder="book.jpg">
+
+        <button type="submit">Add Book</button>
+
+    </form>
+</div>
+
+</body>
+</html>

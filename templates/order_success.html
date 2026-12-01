@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Successful</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Online Book Store</h1>
+</header>
+
+<div class="cart-container">
+    <h2>Order Placed Successfully!</h2>
+
+    <p>Thank you for shopping with us.</p>
+
+    <h3>Order ID: {{ order_id }}</h3>
+
+    <h3>Total Amount: ₹{{ total }}</h3>
+
+    <p>Your order has been saved successfully.</p>
+
+    <a href="/books">Continue Shopping</a>
+</div>
+
+</body>
+</html>

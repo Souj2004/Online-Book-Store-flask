@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Cart - Online Book Store</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>My Shopping Cart</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/books">Books</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<div class="cart-container">
+    <h2>Your Cart Items</h2>
+
+    {% if cart_items %}
+        {% for item in cart_items %}
+        <div class="cart-item">
+            <img src="{{ url_for('static', filename='images/' + item['image']) }}"
+                 alt="{{ item['title'] }}" class="cart-image">
+
+            <div>
+                <h3>{{ item['title'] }}</h3>
+                <p>Author: {{ item['author'] }}</p>
+                <p>Price: ₹{{ item['price'] }}</p>
+                <p>Quantity: {{ item['quantity'] }}</p>
+                <p>Subtotal: ₹{{ item['price'] * item['quantity'] }}</p>
+
+                <form method="POST" action="{{ url_for('update_cart', book_id=item['book_id']) }}">
+                    <label>Quantity:</label>
+                    <input type="number" name="quantity"
+                        value="{{ item['quantity'] }}" min="1"
+                        max="{{ item['stock'] }}" required>
+                    <button type="submit">Update Quantity</button>
+                </form>
+
+                <form method="POST" action="{{ url_for('remove_from_cart', book_id=item['book_id']) }}">
+                    <button type="submit">Remove Book</button>
+                </form>
+            </div>
+
+        </div>
+        {% endfor %}
+
+        <h3>Total Amount: ₹{{ total }}</h3>
+        <form action="{{ url_for('checkout') }}" method="GET">
+           <button type="submit">Proceed to Checkout</button>
+        </form>
+    {% else %}
+        <p>Your cart is empty.</p>
+    {% endif %}
+
+    <a href="/books">Continue Shopping</a>
+</div>
+
+</body>
+</html>

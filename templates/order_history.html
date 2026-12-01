@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Order History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>My Order History</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/books">Books</a>
+        <a href="/cart">My Cart</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<div class="cart-container">
+    <h2>Previous Orders</h2>
+
+    {% if orders %}
+        {% for order in orders %}
+        <div class="order-card">
+            <h3>Order ID: {{ order['order_id'] }}</h3>
+
+            <p>Order Date: {{ order['order_date'] }}</p>
+            <p>Total Amount: ₹{{ order['total_amount'] }}</p>
+            <p>Status: {{ order['status'] }}</p>
+
+            <h4>Books Purchased:</h4>
+
+            {% for item in order['items'] %}
+                <p>
+                    {{ item['title'] }}
+                    | Quantity: {{ item['quantity'] }}
+                    | Price: ₹{{ item['price'] }}
+                </p>
+            {% endfor %}
+        </div>
+        <hr>
+        {% endfor %}
+    {% else %}
+        <p>You haven't placed any orders yet.</p>
+    {% endif %}
+
+    <a href="/books">Continue Shopping</a>
+</div>
+
+</body>
+</html>

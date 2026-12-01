@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout - Online Book Store</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Checkout</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/books">Books</a>
+        <a href="/cart">My Cart</a>
+        <a href="/logout">Logout</a>
+        <a href="/order-history">My Orders</a>
+    </nav>
+</header>
+
+<div class="cart-container">
+    <h2>Order Summary</h2>
+
+    {% for item in cart_items %}
+        <div class="cart-item">
+            <div>
+                <h3>{{ item['title'] }}</h3>
+                <p>Price: ₹{{ item['price'] }}</p>
+                <p>Quantity: {{ item['quantity'] }}</p>
+                <p>Subtotal: ₹{{ item['price'] * item['quantity'] }}</p>
+            </div>
+        </div>
+    {% endfor %}
+
+    <h2>Total Amount: ₹{{ total }}</h2>
+
+    <p>Please review your order before placing it.</p>
+
+    <form action="{{ url_for('place_order') }}" method="POST">
+         <button type="submit">Place Order</button>
+    </form>
+    <p><a href="/cart">Back to Cart</a></p>
+</div>
+
+</body>
+</html>

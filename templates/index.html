@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Book Store</title>
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}?v=2">
+</head>
+
+<body>
+    <header>
+        <h1>Online Book Store</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/books">Books</a>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+            <a href="/profile">My Profile</a>
+        </nav>
+    </header>
+
+    <section class="welcome">
+        <h2>Welcome to Our Book Store</h2>
+        <p>Discover Your Favourite Books!</p>
+    </section>
+
+    <h2 class="section-title">Available Books</h2>
+
+    <div class="book-container">
+
+        {% for book in books %}
+
+        <div class="book-card">
+
+            <img
+                 src="{{ url_for('static', filename='images/' + book['image']) }}"
+                 alt="{{ book['title'] }}"
+                 class="book-image">
+
+            <h3>{{ book['title'] }}</h3>
+
+            <p>Author: {{ book['author'] }}</p>
+
+            <p>Price: ₹{{ book['price'] }}</p>
+
+            <p>Stock: {{ book['stock'] }}</p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</body>
+</html>

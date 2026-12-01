@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Details</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Online Book Store</h1>
+</header>
+
+<div class="book-details-container">
+
+    <img
+    src="{{ url_for('static', filename='images/' + book['image']) }}"
+    class="details-image"
+    alt="{{ book['title'] }}">
+
+    <div class="book-info">
+
+        <h2>{{ book['title'] }}</h2>
+
+        <p>Author: {{ book['author'] }}</p>
+
+        <p>Category: {{ book['category'] }}</p>
+
+        <p>Price: ₹{{ book['price'] }}</p>
+
+        <p>Stock: {{ book['stock'] }}</p>
+
+        {% if message %}
+            <p style="color:green;">{{ message }}</p>
+        {% endif %}
+
+        {% if book['stock'] > 0 %}
+        <form method="POST"
+        action="{{ url_for('add_to_cart', book_id=book['book_id']) }}">
+            <button type="submit">Add to Cart</button>
+        </form>
+        {% endif %}
+
+        <a href="/books">Back to Books</a>
+        <a href="/cart">My Cart</a>
+
+    </div>
+</div>
+
+</body>
+</html>
